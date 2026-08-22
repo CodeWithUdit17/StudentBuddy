@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Buddy Side Panel</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="sp-container">
+    <!-- Header -->
+    <header class="sp-header">
+      <div class="sp-brand">
+        <div class="sp-logo">🎓</div>
+        <div>
+          <h1 class="sp-title">Student Buddy</h1>
+          <div class="sp-subtitle">Study Workspace & Hub</div>
+        </div>
+      </div>
+      <div class="sp-header-right">
+        <div class="sp-streak" id="spStreak">🔥 1 Day Streak</div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="sp-nav">
+      <button class="sp-nav-btn active" data-pane="sp-notes">
+        <span class="nav-icon">📚</span>
+        <span class="nav-text">Notes</span>
+      </button>
+      <button class="sp-nav-btn" data-pane="sp-flashcards">
+        <span class="nav-icon">🎴</span>
+        <span class="nav-text">Flashcards</span>
+      </button>
+      <button class="sp-nav-btn" data-pane="sp-tasks">
+        <span class="nav-icon">📋</span>
+        <span class="nav-text">Planner</span>
+      </button>
+      <button class="sp-nav-btn" data-pane="sp-blocker">
+        <span class="nav-icon">🛡️</span>
+        <span class="nav-text">Blocker</span>
+      </button>
+      <button class="sp-nav-btn" data-pane="sp-analytics">
+        <span class="nav-icon">📊</span>
+        <span class="nav-text">Analytics</span>
+      </button>
+    </nav>
+
+    <!-- Content Panes -->
+    <main class="sp-body">
+      
+      <!-- PANE 1: NOTES & HIGHLIGHTS HUB -->
+      <section id="sp-notes" class="sp-pane active">
+        <div class="sp-section-bar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="notesSearchInput" placeholder="Search highlights, citations & notes...">
+          </div>
+          <button id="exportNotesBtn" class="btn btn-secondary btn-sm" title="Export Notes to Markdown">
+            📥 Export MD
+          </button>
+        </div>
+
+        <form id="addNoteForm" class="add-note-card">
+          <input type="text" id="noteTitleInput" placeholder="Note or Quote Title..." required>
+          <textarea id="noteContentInput" placeholder="Type notes or paste citations..." rows="3" required></textarea>
+          <div class="add-note-footer">
+            <input type="text" id="noteTagsInput" placeholder="Tags (e.g. biology, exam, paper)">
+            <button type="submit" class="btn btn-primary btn-sm">+ Add Note</button>
+          </div>
+        </form>
+
+        <div id="notesContainer" class="notes-grid">
+          <!-- Dynamically filled -->
+        </div>
+      </section>
+
+      <!-- PANE 2: FLASHCARD STUDIO -->
+      <section id="sp-flashcards" class="sp-pane">
+        <div class="sp-section-bar">
+          <h2>Active Recall Flashcards</h2>
+          <button id="startDeckQuizBtn" class="btn btn-primary btn-sm">▶ Start Quiz Session</button>
+        </div>
+
+        <!-- Quiz Modal / Area -->
+        <div id="quizArea" class="quiz-area hidden">
+          <div class="quiz-card" id="quizCard">
+            <div class="quiz-card-inner">
+              <div class="quiz-card-front" id="quizFront">Front Question</div>
+              <div class="quiz-card-back" id="quizBack">Back Answer</div>
+            </div>
+          </div>
+          <div class="quiz-controls">
+            <button id="flipCardBtn" class="btn btn-secondary btn-sm">🔄 Flip Card</button>
+            <div class="quiz-eval-btns hidden" id="quizEvalBtns">
+              <button class="btn btn-eval btn-hard" data-eval="hard">🔴 Hard</button>
+              <button class="btn btn-eval btn-good" data-eval="good">🟡 Good</button>
+              <button class="btn btn-eval btn-easy" data-eval="easy">🟢 Easy</button>
+            </div>
+          </div>
+          <div class="quiz-progress" id="quizProgress">Card 1 of 5</div>
+        </div>
+
+        <!-- Flashcards List -->
+        <div class="cards-header">
+          <span>All Cards (<span id="fcTotalCount">0</span>)</span>
+        </div>
+        <div id="flashcardsList" class="flashcards-list">
+          <!-- Dynamically filled -->
+        </div>
+      </section>
+
+      <!-- PANE 3: PLANNER & KANBAN -->
+      <section id="sp-tasks" class="sp-pane">
+        <div class="sp-section-bar">
+          <h2>Assignment & Homework Planner</h2>
+        </div>
+
+        <form id="spAddTaskForm" class="sp-task-form">
+          <input type="text" id="spTaskTitle" placeholder="Assignment or Exam title..." required>
+          <input type="date" id="spTaskDueDate">
+          <select id="spTaskPriority">
+            <option value="normal">🟢 Normal Priority</option>
+            <option value="high">🔴 High Priority</option>
+          </select>
+          <button type="submit" class="btn btn-primary btn-sm">+ Add Task</button>
+        </form>
+
+        <div class="kanban-board">
+          <div class="kanban-col">
+            <div class="col-header">📌 To Do (<span id="todoCount">0</span>)</div>
+            <div class="col-items" id="colTodo"></div>
+          </div>
+          <div class="kanban-col">
+            <div class="col-header">🚀 In Progress (<span id="inProgCount">0</span>)</div>
+            <div class="col-items" id="colInProg"></div>
+          </div>
+          <div class="kanban-col">
+            <div class="col-header">✅ Completed (<span id="doneCount">0</span>)</div>
+            <div class="col-items" id="colDone"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANE 4: BLOCKER MANAGER -->
+      <section id="sp-blocker" class="sp-pane">
+        <div class="sp-section-bar">
+          <h2>Distraction Blocker Settings</h2>
+        </div>
+
+        <div class="card blocker-status-card">
+          <div>
+            <div class="card-title">Study Focus Blocker</div>
+            <div class="card-subtitle">Enforces site blocking during active Focus timers</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="spBlockerToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <form id="addSiteForm" class="add-site-form">
+          <input type="text" id="siteInput" placeholder="e.g. reddit.com, twitter.com" required>
+          <button type="submit" class="btn btn-primary btn-sm">+ Block Site</button>
+        </form>
+
+        <div class="blocked-sites-list" id="blockedSitesList">
+          <!-- Dynamically filled -->
+        </div>
+      </section>
+
+      <!-- PANE 5: ANALYTICS -->
+      <section id="sp-analytics" class="sp-pane">
+        <div class="sp-section-bar">
+          <h2>Study Productivity Insights</h2>
+        </div>
+
+        <div class="analytics-metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val" id="metricTotalMinutes">0m</div>
+            <div class="metric-lbl">Total Focus Time</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val" id="metricStreak">1 Day</div>
+            <div class="metric-lbl">Current Streak</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val" id="metricTasksDone">0</div>
+            <div class="metric-lbl">Completed Tasks</div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">Focus Hours Log (Last 7 Days)</div>
+          <div class="bar-chart" id="analyticsBarChart">
+            <!-- Dynamically rendered bars -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
