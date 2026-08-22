@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Buddy</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon">🎓</div>
+        <div class="brand-text">
+          <h1>Student Buddy</h1>
+          <span class="version-tag">v1.0</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="streak-badge" id="streakBadge" title="Current Study Streak">🔥 1 Day</div>
+        <button id="openSidePanelBtn" class="icon-btn" title="Open Full Side Panel Dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="15" y1="3" x2="15" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="tab-timer">
+        <span>⏱️</span> Timer
+      </button>
+      <button class="tab-btn" data-tab="tab-ambient">
+        <span>🎧</span> Ambient
+      </button>
+      <button class="tab-btn" data-tab="tab-tasks">
+        <span>📝</span> Tasks
+      </button>
+      <button class="tab-btn" data-tab="tab-tools">
+        <span>🛠️</span> Tools
+      </button>
+    </nav>
+
+    <!-- Tab Contents -->
+    <main class="tab-content">
+      
+      <!-- TAB 1: TIMER -->
+      <section id="tab-timer" class="tab-pane active">
+        <!-- Mode Switcher -->
+        <div class="mode-selector">
+          <button class="mode-btn active" data-mode="work">Focus (25m)</button>
+          <button class="mode-btn" data-mode="shortBreak">Short (5m)</button>
+          <button class="mode-btn" data-mode="longBreak">Long (15m)</button>
+        </div>
+
+        <!-- Timer Circle -->
+        <div class="timer-display-container">
+          <svg class="progress-ring" width="190" height="190">
+            <circle class="progress-ring-bg" cx="95" cy="95" r="82"></circle>
+            <circle class="progress-ring-fill" id="progressRing" cx="95" cy="95" r="82"></circle>
+          </svg>
+          <div class="timer-text-overlay">
+            <div class="timer-time" id="timerClock">25:00</div>
+            <div class="timer-label" id="timerLabel">Focus Session</div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="timer-controls">
+          <button id="startPauseBtn" class="btn btn-primary btn-large">
+            <span id="startPauseIcon">▶</span> <span id="startPauseText">Start Focus</span>
+          </button>
+          <button id="resetTimerBtn" class="btn btn-secondary icon-only" title="Reset Timer">
+            🔄
+          </button>
+        </div>
+
+        <!-- Blocker Toggle Card -->
+        <div class="card blocker-card">
+          <div class="blocker-info">
+            <span class="card-icon">🛡️</span>
+            <div>
+              <div class="card-title">Distraction Blocker</div>
+              <div class="card-subtitle">Block YouTube, TikTok, Socials during timer</div>
+            </div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="blockerToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- TAB 2: AMBIENT SOUNDS -->
+      <section id="tab-ambient" class="tab-pane">
+        <div class="pane-header">
+          <h2>Focus Ambient Audio</h2>
+          <span class="badge">Synthesized</span>
+        </div>
+        <div class="ambient-grid">
+          <div class="ambient-card" data-sound="rain">
+            <div class="ambient-icon">🌧️</div>
+            <div class="ambient-name">Rainfall</div>
+            <button class="ambient-play-btn">Play</button>
+          </div>
+          <div class="ambient-card" data-sound="waves">
+            <div class="ambient-icon">🌊</div>
+            <div class="ambient-name">Ocean Waves</div>
+            <button class="ambient-play-btn">Play</button>
+          </div>
+          <div class="ambient-card" data-sound="lofi">
+            <div class="ambient-icon">📻</div>
+            <div class="ambient-name">Lo-Fi Vinyl</div>
+            <button class="ambient-play-btn">Play</button>
+          </div>
+          <div class="ambient-card" data-sound="noise">
+            <div class="ambient-icon">⚡</div>
+            <div class="ambient-name">Pink Noise</div>
+            <button class="ambient-play-btn">Play</button>
+          </div>
+        </div>
+
+        <div class="card volume-card">
+          <span class="card-icon">🔊</span>
+          <div class="volume-slider-wrapper">
+            <label for="volumeSlider">Master Volume</label>
+            <input type="range" id="volumeSlider" min="0" max="100" value="70">
+          </div>
+          <span id="volumeVal">70%</span>
+        </div>
+      </section>
+
+      <!-- TAB 3: QUICK TASKS -->
+      <section id="tab-tasks" class="tab-pane">
+        <form id="addTaskForm" class="add-task-form">
+          <input type="text" id="taskInput" placeholder="Add assignment or task..." required>
+          <select id="prioritySelect">
+            <option value="normal">🟢 Normal</option>
+            <option value="high">🔴 High</option>
+          </select>
+          <button type="submit" class="btn btn-primary">+</button>
+        </form>
+
+        <div class="tasks-header">
+          <span>Your Tasks (<span id="taskCount">0</span>)</span>
+          <button id="clearTasksBtn" class="text-btn">Clear Done</button>
+        </div>
+
+        <div class="task-list" id="taskList">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- TAB 4: QUICK TOOLS -->
+      <section id="tab-tools" class="tab-pane">
+        <div class="tools-list">
+          <!-- Tool 1: Bionic Reading -->
+          <div class="tool-card">
+            <div class="tool-info">
+              <span class="tool-icon">⚡</span>
+              <div>
+                <div class="tool-title">Bionic Reading Mode</div>
+                <div class="tool-desc">Bold initial letters for faster comprehension</div>
+              </div>
+            </div>
+            <button id="toggleBionicBtn" class="btn btn-secondary">Toggle Page</button>
+          </div>
+
+          <!-- Tool 2: Quick Citation -->
+          <div class="tool-card">
+            <div class="tool-info">
+              <span class="tool-icon">📑</span>
+              <div>
+                <div class="tool-title">Generate APA Citation</div>
+                <div class="tool-desc">Extract current page title & URL into APA note</div>
+              </div>
+            </div>
+            <button id="citePageBtn" class="btn btn-secondary">Cite Page</button>
+          </div>
+
+          <!-- Tool 3: Quick Flashcard -->
+          <div class="card flashcard-quick-card">
+            <div class="card-title">💡 Add Quick Flashcard</div>
+            <input type="text" id="fcFront" placeholder="Front: Concept or Question">
+            <input type="text" id="fcBack" placeholder="Back: Answer or Definition">
+            <button id="saveFcBtn" class="btn btn-primary btn-full">Save Flashcard</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer Stats Summary -->
+    <footer class="app-footer">
+      <div class="footer-stat">
+        <span class="stat-num" id="todayMinStat">0m</span>
+        <span class="stat-lbl">Today's Focus</span>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-stat">
+        <span class="stat-num" id="todayTaskStat">0</span>
+        <span class="stat-lbl">Completed</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
