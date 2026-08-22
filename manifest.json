@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Student Buddy - Study & Focus Companion",
+  "version": "1.0.0",
+  "description": "All-in-one student toolkit: Pomodoro Timer, Ambient Sounds, Site Blocker, Notes & Web Highlighter, Flashcards, Citation Generator & Study Analytics.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Student Buddy"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "alarms",
+    "notifications",
+    "tabs",
+    "scripting",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["content/content.css"],
+      "js": ["content/content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*", "content/content.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
