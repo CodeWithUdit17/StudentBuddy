@@ -73,5 +73,5 @@ Every permission declared in `manifest.json` is strictly required for core user-
 1. Open Google Chrome and navigate to `chrome://extensions`.
 2. Enable **Developer mode** in the top-right corner toggle.
 3. Click **Load unpacked**.
-4. Select the directory: `C:\Users\codei\.gemini\antigravity-ide\scratch\student-buddy-extension`.
+4. Select the directory: `\student-buddy-extension`.
 5. Pin **Student Buddy** from the Chrome extension puzzle icon menu.
